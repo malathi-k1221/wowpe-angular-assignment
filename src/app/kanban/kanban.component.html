@@ -1,0 +1,48 @@
+<h2>Kanban Board</h2>
+
+<div class="board">
+  <!-- TO DO -->
+  <div class="column">
+    <h3>To Do</h3>
+    <div cdkDropList
+         #todoList="cdkDropList"
+         [cdkDropListData]="todo"
+         [cdkDropListConnectedTo]="[inProgressList, doneList]"
+         class="list"
+         (cdkDropListDropped)="drop($event, 'To Do')">
+      <div class="task" *ngFor="let task of todo" cdkDrag>
+        {{ task.title }}
+      </div>
+    </div>
+  </div>
+
+  <!-- IN PROGRESS -->
+  <div class="column">
+    <h3>In Progress</h3>
+    <div cdkDropList
+         #inProgressList="cdkDropList"
+         [cdkDropListData]="inProgress"
+         [cdkDropListConnectedTo]="[todoList, doneList]"
+         class="list"
+         (cdkDropListDropped)="drop($event, 'In Progress')">
+      <div class="task" *ngFor="let task of inProgress" cdkDrag>
+        {{ task.title }}
+      </div>
+    </div>
+  </div>
+
+  <!-- DONE -->
+  <div class="column">
+    <h3>Done</h3>
+    <div cdkDropList
+         #doneList="cdkDropList"
+         [cdkDropListData]="done"
+         [cdkDropListConnectedTo]="[todoList, inProgressList]"
+         class="list"
+         (cdkDropListDropped)="drop($event, 'Done')">
+      <div class="task" *ngFor="let task of done" cdkDrag>
+        {{ task.title }}
+      </div>
+    </div>
+  </div>
+</div>

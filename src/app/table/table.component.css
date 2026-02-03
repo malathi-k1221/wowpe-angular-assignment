@@ -1,0 +1,37 @@
+.form {
+  margin-bottom: 15px;
+}
+
+  .form input, .form select {
+    margin-right: 10px;
+    padding: 6px;
+  }
+
+button {
+  margin-right: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+.filters {
+  margin-bottom: 15px;
+}
+
+input, select {
+  margin-right: 10px;
+  padding: 6px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+th {
+  background-color: #f2f2f2;
+}
+

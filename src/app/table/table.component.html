@@ -1,0 +1,80 @@
+<h2>Task Management</h2>
+
+<!-- ADD / EDIT FORM -->
+<div class="form">
+  <input type="text"
+         placeholder="Title"
+         [(ngModel)]="currentTask.title" />
+
+  <input type="text"
+         placeholder="Description"
+         [(ngModel)]="currentTask.description" />
+
+  <select [(ngModel)]="currentTask.priority">
+    <option value="Low">Low</option>
+    <option value="Medium">Medium</option>
+    <option value="High">High</option>
+  </select>
+
+  <select [(ngModel)]="currentTask.status">
+    <option value="To Do">To Do</option>
+    <option value="In Progress">In Progress</option>
+    <option value="Done">Done</option>
+  </select>
+
+  <button (click)="saveTask()">
+    {{ isEditMode ? 'Update Task' : 'Add Task' }}
+  </button>
+
+  <button *ngIf="isEditMode" (click)="resetForm()">Cancel</button>
+</div>
+
+<hr />
+
+<!-- FILTERS -->
+<div class="filters">
+  <input type="text"
+         placeholder="Search by title"
+         [(ngModel)]="searchText"
+         (input)="applyFilters()" />
+
+  <select [(ngModel)]="selectedStatus" (change)="applyFilters()">
+    <option value="">All Status</option>
+    <option value="To Do">To Do</option>
+    <option value="In Progress">In Progress</option>
+    <option value="Done">Done</option>
+  </select>
+
+  <select [(ngModel)]="selectedPriority" (change)="applyFilters()">
+    <option value="">All Priority</option>
+    <option value="Low">Low</option>
+    <option value="Medium">Medium</option>
+    <option value="High">High</option>
+  </select>
+</div>
+
+<!-- TABLE -->
+<table>
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Description</th>
+      <th>Priority</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let task of filteredTasks">
+      <td>{{ task.title }}</td>
+      <td>{{ task.description }}</td>
+      <td>{{ task.priority }}</td>
+      <td>{{ task.status }}</td>
+      <td>
+        <button (click)="editTask(task)">Edit</button>
+        <button (click)="deleteTask(task.id)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

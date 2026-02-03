@@ -1,0 +1,25 @@
+<h2>Dashboard</h2>
+
+<div class="cards">
+  <div class="card">
+    <h3>Total Tasks</h3>
+    <p>{{ totalTasks }}</p>
+  </div>
+
+  <div class="card">
+    <h3>Completed</h3>
+    <p>{{ completedTasks }}</p>
+  </div>
+
+  <div class="card">
+    <h3>Pending</h3>
+    <p>{{ pendingTasks }}</p>
+  </div>
+</div>
+
+<hr />
+
+<div class="nav-buttons">
+  <button routerLink="/kanban">Go to Kanban Board</button>
+  <button routerLink="/table">Go to Table View</button>
+</div>
